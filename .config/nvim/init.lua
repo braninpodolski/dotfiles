@@ -33,7 +33,7 @@ require("lazy").setup({
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter.configs").setup({
-        ensure_installed = { "c", "lua", "vim" },
+        ensure_installed = { "c", "lua", "vim", "php", "html", "css", "javascript" },
         highlight = { enable = true },
         indent = { enable = true },
       })
@@ -47,6 +47,15 @@ require("lazy").setup({
       local lspconfig = require("lspconfig")
       -- C/C++ language server (requires clangd to be installed)
       lspconfig.clangd.setup({})
+
+      -- PHP language server (requires intelephense: npm i -g intelephense)
+      lspconfig.intelephense.setup({})
+
+      -- HTML language server (requires html-lsp: npm i -g vscode-langservers-extracted)
+      lspconfig.html.setup({})
+
+      -- CSS language server (requires cssls: npm i -g vscode-langservers-extracted)
+      lspconfig.cssls.setup({})
 
       -- Keybindings for viewing errors/diagnostics
       vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, { desc = "Show diagnostic in float" })
