@@ -177,7 +177,25 @@ require("lazy").setup({
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
       local harpoon = require("harpoon")
-      harpoon:setup()
+      harpoon:setup({
+        settings = {
+          save_on_toggle = true,
+        },
+        menu = {
+          width = vim.api.nvim_win_get_width(0) - 4,
+          borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
+        },
+      })
+
+      -- Set colors for floating windows to match Ghostty terminal
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "harpoon",
+        callback = function()
+          vim.api.nvim_set_hl(0, "Normal", { bg = "#14161B" })
+          vim.api.nvim_set_hl(0, "NormalFloat", { bg = "#14161B" })
+          vim.api.nvim_set_hl(0, "FloatBorder", { bg = "#14161B", fg = "#88c0d0" })
+        end,
+      })
 
       vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end, { desc = "Harpoon add file" })
       vim.keymap.set("n", "<leader>m", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, { desc = "Harpoon menu" })
